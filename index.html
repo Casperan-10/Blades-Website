@@ -1,0 +1,558 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Find your next Kenyan road trip, day out, and good-times event with Hisirdoux Adventures.">
+  <meta name="theme-color" content="#f5f3ed">
+  <title>Hisirdoux Tours | Take the road less ordinary</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #f5f3ed;
+      --white: #fffefa;
+      --ink: #1d2925;
+      --muted: #737c75;
+      --green: #245c45;
+      --green-dark: #193b30;
+      --orange: #e8794f;
+      --line: #e4e3db;
+      font-family: "Segoe UI", Arial, sans-serif;
+      color: var(--ink);
+      background: var(--paper);
+      scroll-behavior: smooth;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-width: 320px;
+      background:
+        linear-gradient(rgb(245 243 237 / 88%), rgb(245 243 237 / 88%)),
+        url("nganya.bg.webp") center / cover fixed;
+    }
+    a { color: inherit; text-decoration: none; }
+    button, input, select { font: inherit; }
+    button, a { -webkit-tap-highlight-color: transparent; }
+    :focus-visible { outline: 3px solid var(--orange); outline-offset: 3px; }
+
+    .site-header {
+      position: absolute;
+      z-index: 5;
+      top: 0;
+      left: 0;
+      display: flex;
+      width: 100%;
+      height: 82px;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 7%;
+      border-bottom: 1px solid rgb(255 255 255 / 24%);
+      color: white;
+    }
+
+    .brand { display: inline-flex; align-items: center; gap: 10px; }
+    .brand-mark {
+      display: grid;
+      width: 38px;
+      height: 38px;
+      place-items: center;
+      border: 1px solid var(--orange);
+      border-radius: 50%;
+      color: #ffc09e;
+      font-family: Georgia, serif;
+      font-size: 23px;
+      font-style: italic;
+    }
+    .brand-name { font-size: 15px; font-weight: 750; letter-spacing: -.3px; }
+    .brand-name span { display: block; margin-top: 2px; color: #ffc09e; font-size: 9px; letter-spacing: 2.2px; text-transform: uppercase; }
+    .main-nav { display: flex; align-items: center; gap: 31px; }
+    .main-nav a { color: rgb(255 255 255 / 88%); font-size: 12px; }
+    .main-nav a:hover { color: #ffc09e; }
+    .main-nav .nav-cta { padding: 11px 15px; border: 1px solid rgb(255 255 255 / 65%); }
+    .menu-toggle { display: none; }
+
+    .hero {
+      position: relative;
+      display: grid;
+      min-height: 650px;
+      height: min(780px, 88vh);
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      overflow: hidden;
+      background: var(--green-dark);
+      color: white;
+    }
+
+    .hero-image {
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(90deg, rgb(20 43 34 / 88%) 0%, rgb(20 43 34 / 67%) 44%, rgb(20 43 34 / 22%) 100%),
+        url("nganya.bg.webp") center 55% / cover;
+    }
+    .hero-copy { position: relative; z-index: 1; width: min(600px, 88%); margin: 52px 0 0 13%; }
+    .eyebrow { margin: 0; color: var(--green); font-size: 10px; font-weight: 750; letter-spacing: 1.8px; text-transform: uppercase; }
+    .hero .eyebrow { color: #ffc09e; }
+    .eyebrow::before { display: inline-block; width: 24px; height: 1px; margin: 0 10px 3px 0; background: currentColor; content: ""; }
+    h1, h2, h3, p { overflow-wrap: break-word; }
+    .hero h1 { margin: 22px 0 17px; font-family: Georgia, "Times New Roman", serif; font-size: clamp(60px, 7.7vw, 104px); font-weight: 400; letter-spacing: -5px; line-height: .96; }
+    .hero h1 em { color: #ffc09e; font-weight: 400; }
+    .hero-description { max-width: 400px; margin: 0 0 25px; color: rgb(255 255 255 / 80%); font-size: 14px; line-height: 1.8; }
+    .button { display: inline-flex; min-height: 46px; align-items: center; justify-content: center; gap: 19px; padding: 0 18px; border: 0; cursor: pointer; font-size: 11px; font-weight: 700; transition: background .18s ease, transform .18s ease; }
+    .button:hover { transform: translateY(-2px); }
+    .button-primary { background: var(--orange); color: #1d2925; }
+    .button-primary:hover { background: #f18e69; }
+    .button-quiet { border: 1px solid rgb(255 255 255 / 55%); background: transparent; color: white; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+    .hero-caption { position: absolute; right: 7%; bottom: 31px; color: rgb(255 255 255 / 78%); font-size: 9px; letter-spacing: 1.3px; }
+    .hero-caption span { color: #ffc09e; }
+
+    .planner-wrap { position: relative; z-index: 2; width: min(1050px, 86%); margin: -38px auto 0; }
+    .planner { display: grid; grid-template-columns: 1fr 1fr 1fr auto; align-items: center; gap: 0; padding: 14px; background: linear-gradient(rgb(255 254 250 / 88%), rgb(255 254 250 / 88%)), url("nganya.bg.webp") center / cover; box-shadow: 0 14px 40px rgb(25 59 48 / 12%); }
+    .planner label { display: grid; min-width: 0; gap: 7px; padding: 6px 18px; border-right: 1px solid var(--line); }
+    .planner label span { color: #858b82; font-size: 8px; font-weight: 750; letter-spacing: 1px; }
+    .planner select, .planner input { width: 100%; min-width: 0; border: 0; outline: 0; background: transparent; color: var(--ink); font-size: 11px; }
+    .planner-button { min-width: 140px; margin-left: 12px; background: var(--green); color: white; }
+    .planner-button:hover, .button-dark:hover { background: #347653; }
+
+    .section { width: min(1050px, 86%); margin: 0 auto; padding: 98px 0; }
+    #experiences {
+      width: 100%;
+      max-width: none;
+      padding-right: 7%;
+      padding-left: 7%;
+      background:
+        linear-gradient(rgb(245 243 237 / 88%), rgb(245 243 237 / 88%)),
+        url("download.webp") center / cover;
+    }
+    .section-heading { display: flex; align-items: flex-end; justify-content: space-between; gap: 30px; margin-bottom: 29px; }
+    .section-heading h2, .story-copy h2 { margin: 14px 0 0; font-family: Georgia, "Times New Roman", serif; font-size: clamp(40px, 5vw, 62px); font-weight: 400; letter-spacing: -2px; line-height: 1.04; }
+    .section-heading h2 em, .story-copy h2 em { color: var(--green); font-weight: 400; }
+    .section-intro { max-width: 330px; margin: 0 0 4px; color: var(--muted); font-size: 12px; line-height: 1.8; }
+    .trip-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+    .trip-card { min-width: 0; background: linear-gradient(rgb(255 254 250 / 82%), rgb(255 254 250 / 82%)), url("nganya.bg.webp") center / cover; transition: transform .2s ease, box-shadow .2s ease; }
+    .trip-card:hover { transform: translateY(-4px); box-shadow: 0 14px 30px rgb(29 41 37 / 9%); }
+    .trip-card[hidden] { display: none; }
+    .trip-photo { position: relative; height: 215px; background-color: #9da997; background-position: center; background-size: cover; }
+    .photo-mara { background-image: url("https://images.unsplash.com/photo-1516026672322-bc52d61a55d5?auto=format&fit=crop&w=900&q=80"); }
+    .photo-naivasha { background-image: url("https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=900&q=80"); }
+    .photo-diani { background-image: url("https://images.unsplash.com/photo-1500375592092-40eb2168fd21?auto=format&fit=crop&w=900&q=80"); }
+    .photo-camp { background-image: url("https://images.unsplash.com/photo-1478131143081-80f7f84ca84d?auto=format&fit=crop&w=900&q=80"); }
+    .photo-trail { background-image: url("https://images.unsplash.com/photo-1472396961693-142e6e269027?auto=format&fit=crop&w=900&q=80"); }
+    .trip-label { position: absolute; top: 13px; left: 13px; padding: 7px 9px; background: #ffc09e; color: var(--ink); font-size: 8px; font-weight: 750; letter-spacing: 1px; }
+    .trip-content { padding: 16px; }
+    .trip-location { color: #798178; font-size: 8px; font-weight: 750; letter-spacing: 1.2px; }
+    .trip-content h3 { min-height: 47px; margin: 9px 0 13px; font-family: Georgia, "Times New Roman", serif; font-size: 20px; font-weight: 400; line-height: 1.2; }
+    .trip-meta { display: flex; justify-content: space-between; gap: 8px; padding-bottom: 13px; border-bottom: 1px solid var(--line); color: #7e857c; font-size: 9px; }
+    .trip-bottom { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding-top: 13px; }
+    .trip-price { margin: 0; color: var(--muted); font-size: 9px; }
+    .trip-price strong { color: var(--ink); font-size: 14px; }
+    .book-link { padding: 0; border: 0; background: transparent; color: var(--green); cursor: pointer; font-size: 9px; font-weight: 750; white-space: nowrap; }
+    .book-link:hover { color: var(--orange); }
+    .results-message { min-height: 16px; margin: -12px 0 10px; color: var(--muted); font-size: 10px; }
+    .empty-message { padding: 35px 10px; color: var(--muted); text-align: center; }
+
+    .events-section {
+      background:
+        linear-gradient(rgb(233 238 231 / 86%), rgb(233 238 231 / 86%)),
+        url("download.webp") center / cover;
+    }
+    .events-inner { width: min(1050px, 86%); margin: 0 auto; padding: 82px 0; }
+    .events-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 17px; }
+    .event-card { position: relative; display: flex; min-height: 300px; align-items: flex-end; overflow: hidden; padding: 30px; background-color: #46564a; background-position: center; background-size: cover; color: white; }
+    .event-card::before { position: absolute; inset: 0; background: linear-gradient(0deg, rgb(18 35 27 / 83%), rgb(18 35 27 / 4%) 82%); content: ""; }
+    .event-card > div { position: relative; z-index: 1; }
+    .event-card .eyebrow { color: #ffc09e; font-size: 8px; }
+    .event-card h3 { margin: 9px 0 7px; font-family: Georgia, "Times New Roman", serif; font-size: 26px; font-weight: 400; }
+    .event-card p:not(.eyebrow) { margin: 0 0 14px; color: rgb(255 255 255 / 77%); font-size: 10px; }
+    .event-wrc { background-image: linear-gradient(110deg, rgb(18 35 27 / 94%), rgb(18 35 27 / 38%)), url("download.webp"); }
+
+    .story-section { display: grid; grid-template-columns: 1fr .9fr; align-items: center; gap: 9%; }
+    .story-copy > p:not(.eyebrow) { max-width: 450px; margin: 17px 0 21px; color: var(--muted); font-size: 12px; line-height: 1.9; }
+    .button-dark { background: var(--green); color: white; }
+    .story-photo { min-height: 330px; background: url("https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=1000&q=80") center / cover; }
+    .site-footer { display: flex; min-height: 90px; align-items: center; justify-content: space-between; gap: 20px; padding: 20px 7%; background: var(--green-dark); color: white; }
+    .footer-links { display: flex; flex-wrap: wrap; gap: 20px; }
+    .footer-links a, .copyright { color: rgb(255 255 255 / 68%); font-size: 9px; }
+
+    .booking-dialog { width: min(480px, calc(100% - 28px)); max-height: min(90vh, 760px); padding: 33px; border: 0; background: linear-gradient(rgb(245 243 237 / 86%), rgb(245 243 237 / 86%)), url("nganya.bg.webp") center / cover; color: var(--ink); box-shadow: 0 20px 80px rgb(0 0 0 / 28%); }
+    .booking-dialog::backdrop { background: rgb(11 28 21 / 74%); backdrop-filter: blur(3px); }
+    .dialog-close { position: absolute; top: 12px; right: 15px; border: 0; background: transparent; color: var(--muted); cursor: pointer; font-size: 26px; }
+    .booking-dialog h2 { margin: 18px 0 8px; font-family: Georgia, "Times New Roman", serif; font-size: 38px; font-weight: 400; }
+    .booking-dialog h2 em { color: var(--green); }
+    .dialog-intro { margin: 0 0 20px; color: var(--muted); font-size: 11px; line-height: 1.7; }
+    .booking-form { display: grid; gap: 12px; }
+    .booking-form label { display: grid; gap: 6px; color: #59645a; font-size: 9px; font-weight: 700; }
+    .booking-form input, .booking-form select { width: 100%; height: 40px; padding: 0 10px; border: 1px solid #d8dacf; background: white; color: var(--ink); font-size: 11px; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .booking-form .button { width: 100%; margin-top: 4px; }
+    .form-note { margin: 0; color: #858b82; font-size: 9px; text-align: center; }
+    .booking-success { padding: 25px 0 5px; text-align: center; }
+    .booking-success[hidden], .booking-form[hidden] { display: none; }
+    .booking-success h3 { font-family: Georgia, "Times New Roman", serif; font-size: 25px; font-weight: 400; }
+    .booking-success p { color: var(--muted); font-size: 11px; line-height: 1.7; }
+    .booking-success .button { width: 100%; margin-top: 10px; }
+
+    @media (max-width: 850px) {
+      .hero { min-height: 610px; }
+      .planner-wrap, .section, .events-inner { width: 90%; }
+      .planner { grid-template-columns: 1fr 1fr; row-gap: 9px; }
+      .planner label:nth-child(2) { border-right: 0; }
+      .planner label:nth-child(3) { border-top: 1px solid var(--line); }
+      .planner-button { grid-column: 1 / 3; width: 100%; margin: 0; }
+      .trip-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .story-section { gap: 5%; }
+    }
+
+    @media (max-width: 600px) {
+      .site-header { height: 70px; padding: 0 6%; }
+      .menu-toggle { display: grid; width: 40px; height: 40px; place-content: center; gap: 5px; border: 1px solid rgb(255 255 255 / 55%); background: transparent; }
+      .menu-toggle span { display: block; width: 17px; height: 1px; background: white; }
+      .main-nav { position: absolute; top: 70px; right: 0; left: 0; display: none; flex-direction: column; align-items: stretch; gap: 0; padding: 8px 6% 17px; background: var(--green-dark); }
+      .main-nav.is-open { display: flex; }
+      .main-nav a { padding: 13px 0; border-bottom: 1px solid rgb(255 255 255 / 13%); }
+      .main-nav .nav-cta { align-self: flex-start; margin-top: 12px; padding: 10px 13px; }
+      .hero { min-height: 650px; height: 82svh; max-height: 760px; grid-template-columns: 1fr; }
+      .hero-image { background-position: 58% center; }
+      .hero-copy { width: 88%; margin: 50px auto 0; }
+      .hero h1 { font-size: clamp(58px, 13vw, 80px); letter-spacing: -3.4px; }
+      .hero-description { max-width: 330px; font-size: 12px; }
+      .hero-caption { right: 6%; bottom: 20px; font-size: 8px; }
+      .planner-wrap, .section, .events-inner { width: 88%; }
+      .planner-wrap { margin-top: -22px; }
+      .planner { padding: 9px; }
+      .planner label { padding: 9px 8px; }
+      .planner select, .planner input { font-size: 9px; }
+      .planner label span { font-size: 7px; }
+      .section { padding: 72px 0; }
+      .section-heading { display: block; }
+      .section-heading h2, .story-copy h2 { font-size: 47px; }
+      .section-intro { margin-top: 14px; font-size: 11px; }
+      .trip-grid, .events-grid { grid-template-columns: 1fr; gap: 14px; }
+      .trip-photo { height: clamp(205px, 58vw, 285px); }
+      .trip-content h3 { min-height: 0; }
+      .events-inner { padding: 67px 0; }
+      .event-card { min-height: 220px; padding: 19px; }
+      .story-section { grid-template-columns: 1fr; gap: 25px; }
+      .story-photo { min-height: 250px; }
+      .site-footer { flex-wrap: wrap; padding: 22px 6%; }
+      .footer-links { gap: 13px; }
+      .copyright { width: 100%; }
+      .booking-dialog { padding: 29px 22px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#home" aria-label="Hisirdoux Tours home">
+      <span class="brand-mark" aria-hidden="true">B</span>
+      <span class="brand-name">Hisirdoux<span>Tours</span></span>
+    </a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav" aria-label="Open menu">
+      <span></span><span></span>
+    </button>
+    <nav class="main-nav" id="main-nav" aria-label="Main navigation">
+      <a href="#experiences">Road trips</a>
+      <a href="#events">Events</a>
+      <a href="members.html">Members</a>
+      <a href="#about">Our story</a>
+      <a class="nav-cta" href="#plan">We Outside <span aria-hidden="true">↗</span></a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-image" role="img" aria-label="A winding road crossing a wide, open landscape"></div>
+      <div class="hero-copy">
+        <p class="eyebrow">Exploring the outside world</p>
+        <h1>Take the road<br><em>less ordinary.</em></h1>
+        <p class="hero-description">Good roads, great people, and the kind of stories that only happen when you take the long way around.</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="#experiences">Explore adventures <span aria-hidden="true">↗</span></a>
+          <a class="button button-quiet" href="#events">See upcoming events</a>
+        </div>
+      </div>
+      <p class="hero-caption"><span>01</span> &nbsp; FIND YOUR KIND OF WILD</p>
+    </section>
+
+    <section class="planner-wrap" id="plan" aria-label="Find an adventure">
+      <form class="planner" id="trip-search">
+        <label for="destination">
+          <span>WHERE TO?</span>
+          <select id="destination" name="destination">
+            <option value="all">Anywhere in Kenya</option>
+            <option value="mara">Maasai Mara</option>
+            <option value="naivasha">Naivasha</option>
+            <option value="diani">Diani Coast</option>
+            <option value="nairobi">Nairobi</option>
+          </select>
+        </label>
+        <label for="adventure-type">
+          <span>WHAT'S THE PLAN?</span>
+          <select id="adventure-type" name="type">
+            <option value="all">All adventures</option>
+            <option value="roadtrip">Road trips</option>
+            <option value="daytrip">Day trips</option>
+            <option value="event">Events</option>
+          </select>
+        </label>
+        <label for="travel-date">
+          <span>WHEN ARE YOU FREE?</span>
+          <input id="travel-date" name="date" type="date">
+        </label>
+        <button class="button planner-button" type="submit">Find a trip <span aria-hidden="true">↗</span></button>
+      </form>
+    </section>
+
+    <section class="section" id="experiences">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Pick your next story</p>
+          <h2>Out there is<br><em>calling.</em></h2>
+        </div>
+        <p class="section-intro">We take care of the route, the little details, and the good company. You just bring yourself and a bit of curiosity.</p>
+      </div>
+      <p class="results-message" id="results-message" aria-live="polite"></p>
+      <div class="trip-grid" id="trip-grid">
+        <article class="trip-card" data-category="event" data-destination="all">
+          <div class="trip-photo photo-camp"><span class="trip-label">NIGHT EXPERIENCE</span></div>
+          <div class="trip-content">
+            <span class="trip-location">KENYA</span>
+            <h3><a href="night-drift.html">Night Drift</a></h3>
+            <div class="trip-meta"><span>Evening adventure</span><span>Dates by arrangement</span></div>
+            <div class="trip-bottom"><p class="trip-price">Pricing <strong>on request</strong></p><a class="book-link" href="night-drift.html">Club guide ↗</a><button class="book-link" type="button" data-book="Night Drift">Ask about this trip ↗</button></div>
+          </div>
+        </article>
+        <article class="trip-card" data-category="daytrip" data-destination="all">
+          <div class="trip-photo photo-trail"><span class="trip-label">DAY EXPERIENCE</span></div>
+          <div class="trip-content">
+            <span class="trip-location">KENYA</span>
+            <h3>Daylight</h3>
+            <div class="trip-meta"><span>Daytime adventure</span><span>Dates by arrangement</span></div>
+            <div class="trip-bottom"><p class="trip-price">Pricing <strong>on request</strong></p><button class="book-link" type="button" data-book="Daylight">Ask about this trip ↗</button></div>
+          </div>
+        </article>
+        <p class="empty-message" id="empty-message" hidden>No adventures match those filters. Try another destination or date.</p>
+      </div>
+    </section>
+
+    <section class="events-section" id="events">
+      <div class="events-inner">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Motorsport · Kenya</p>
+            <h2>Feel the rally<br><em>come alive.</em></h2>
+          </div>
+          <p class="section-intro">Join us for WRC rally action, big engines, and a full day out with the Hisirdoux crew.</p>
+        </div>
+        <div class="events-grid">
+          <article class="event-card event-wrc">
+            <div>
+              <p class="eyebrow">WORLD RALLY CHAMPIONSHIP · KENYA</p>
+              <h3>WRC</h3>
+              <p>Join the Hisirdoux crew for WRC rally action.</p>
+              <button class="book-link" type="button" data-book="WRC">Book ↗</button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section story-section" id="about">
+      <div class="story-copy">
+        <p class="eyebrow">The Hisirdoux way</p>
+        <h2>Take the long way.<br><em>Find your people.</em></h2>
+        <p>We bring people together for thoughtful road trips and feel-good events around Kenya. Come solo, bring your crew, and leave with a few more stories than you arrived with.</p>
+        <a class="button button-dark" href="#experiences">Find your next adventure <span aria-hidden="true">↗</span></a>
+      </div>
+      <div class="story-photo" role="img" aria-label="A still lake framed by green mountains"></div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <a class="brand" href="#home" aria-label="Hisirdoux Adventures home">
+      <span class="brand-mark" aria-hidden="true">B</span>
+      <span class="brand-name">Hisirdoux<span>Adventures</span></span>
+    </a>
+    <div class="footer-links"><a href="#experiences">Road trips</a><a href="#events">Events</a><a href="members.html">Members</a><a href="#about">Our story</a></div>
+    <span class="copyright">© <span id="year"></span> Hisirdoux Adventures</span>
+  </footer>
+
+  <dialog class="booking-dialog" id="booking-dialog" aria-labelledby="booking-title">
+    <button class="dialog-close" type="button" aria-label="Close booking form">×</button>
+    <p class="eyebrow">Your next good story starts here</p>
+    <h2 id="booking-title">Save your <em>spot.</em></h2>
+    <p class="dialog-intro" id="booking-intro">Share your name and group size to prepare a booking enquiry.</p>
+    <form class="booking-form" id="booking-form">
+      <label for="booking-trip">Adventure
+        <input id="booking-trip" name="trip" type="text" readonly>
+      </label>
+      <div class="form-row">
+        <label for="booking-name">Your name
+          <input id="booking-name" name="name" type="text" autocomplete="name" required>
+        </label>
+        <label for="booking-guests">Guests
+          <input id="booking-guests" name="guests" type="number" min="1" max="33" value="1" required>
+        </label>
+      </div>
+      <button class="button button-dark" id="booking-submit" type="submit">Prepare enquiry <span aria-hidden="true">↗</span></button>
+      <p class="form-note" id="booking-note">This page is a demo; it doesn't send or confirm bookings.</p>
+    </form>
+    <div class="booking-success" id="booking-success" role="status" hidden>
+      <h3>Adventure looks good on you.</h3>
+      <p id="booking-confirmation"></p>
+      <p id="booking-success-note">This demo did not send or save your details.</p>
+      <button class="button button-dark" id="close-success" type="button">Back to exploring</button>
+    </div>
+  </dialog>
+
+  <script>
+    const menuToggle = document.querySelector(".menu-toggle");
+    const mainNav = document.querySelector("#main-nav");
+    const searchForm = document.querySelector("#trip-search");
+    const tripCards = Array.from(document.querySelectorAll(".trip-card"));
+    const emptyMessage = document.querySelector("#empty-message");
+    const bookingDialog = document.querySelector("#booking-dialog");
+    const bookingForm = document.querySelector("#booking-form");
+    const bookingSuccess = document.querySelector("#booking-success");
+    const bookingIntro = document.querySelector("#booking-intro");
+    const bookingSubmit = document.querySelector("#booking-submit");
+    const bookingNote = document.querySelector("#booking-note");
+    const bookingSuccessNote = document.querySelector("#booking-success-note");
+    const bookingConfirmation = document.querySelector("#booking-confirmation");
+    const guestCount = document.querySelector("#booking-guests");
+    let activeBookingRequestId = null;
+    const dateFilters = [document.querySelector("#travel-date")];
+    document.querySelector("#year").textContent = new Date().getFullYear();
+    const today = new Date();
+    const minDate = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, "0")}-${String(today.getDate()).padStart(2, "0")}`;
+    dateFilters.forEach((input) => { input.min = minDate; });
+
+    menuToggle.addEventListener("click", () => {
+      const expanded = menuToggle.getAttribute("aria-expanded") === "true";
+      menuToggle.setAttribute("aria-expanded", String(!expanded));
+      menuToggle.setAttribute("aria-label", expanded ? "Open menu" : "Close menu");
+      mainNav.classList.toggle("is-open", !expanded);
+    });
+
+    mainNav.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("click", () => {
+        menuToggle.setAttribute("aria-expanded", "false");
+        menuToggle.setAttribute("aria-label", "Open menu");
+        mainNav.classList.remove("is-open");
+      });
+    });
+
+    searchForm.addEventListener("submit", (event) => {
+      event.preventDefault();
+      const destination = document.querySelector("#destination").value;
+      const category = document.querySelector("#adventure-type").value;
+      const selectedDate = document.querySelector("#travel-date").value;
+      let visibleCount = 0;
+
+      tripCards.forEach((card) => {
+        const matchesDestination = destination === "all" || card.dataset.destination === "all" || card.dataset.destination === destination;
+        const matchesCategory = category === "all" || card.dataset.category === category;
+        const matchesDate = !selectedDate || !card.dataset.date || card.dataset.date >= selectedDate;
+        card.hidden = !(matchesDestination && matchesCategory && matchesDate);
+        if (!card.hidden) visibleCount += 1;
+      });
+
+      emptyMessage.hidden = visibleCount > 0;
+      document.querySelector("#results-message").textContent =
+        visibleCount ? `${visibleCount} ${visibleCount === 1 ? "adventure" : "adventures"} found` : "No adventures found";
+      document.querySelector("#experiences").scrollIntoView({ behavior: "smooth" });
+    });
+
+    function openBooking(name) {
+      bookingForm.reset();
+      document.querySelector("#booking-trip").value = name;
+      activeBookingRequestId = name === "WRC" ? crypto.randomUUID() : null;
+      bookingSubmit.disabled = false;
+      bookingSubmit.innerHTML = name === "WRC"
+        ? 'Book <span aria-hidden="true">↗</span>'
+        : 'Prepare enquiry <span aria-hidden="true">↗</span>';
+      bookingIntro.textContent = name === "WRC"
+        ? "Enter your name and group size to reserve WRC seats. Vehicle capacity is 33."
+        : "Share your name and group size to prepare a booking enquiry.";
+      bookingNote.textContent = name === "WRC"
+        ? "Submitting reserves your seats. No payment is collected."
+        : "This page is a demo; it doesn't send or confirm bookings.";
+      bookingForm.hidden = false;
+      bookingSuccess.hidden = true;
+      bookingDialog.showModal();
+      document.querySelector("#booking-name").focus();
+    }
+
+    document.querySelectorAll("[data-book]").forEach((button) => {
+      button.addEventListener("click", () => openBooking(button.dataset.book));
+    });
+
+    bookingForm.addEventListener("submit", (event) => {
+      event.preventDefault();
+      const name = document.querySelector("#booking-name").value.trim();
+      const trip = document.querySelector("#booking-trip").value;
+      const persons = Number(guestCount.value);
+      if (trip === "WRC") {
+        bookingSubmit.disabled = true;
+        bookingSubmit.textContent = "Booking…";
+        fetch("/api/bookings", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ requestId: activeBookingRequestId, name, persons })
+        }).then(async (response) => {
+          let result;
+          try {
+            result = await response.json();
+          } catch {
+            throw new Error("The server returned an invalid response.");
+          }
+          if (!response.ok) {
+            if (Number.isInteger(result.seatsRemaining)) {
+              bookingNote.textContent = `${result.error} ${result.seatsRemaining} seat${result.seatsRemaining === 1 ? "" : "s"} remain.`;
+              activeBookingRequestId = crypto.randomUUID();
+              bookingSubmit.disabled = false;
+              bookingSubmit.innerHTML = 'Book <span aria-hidden="true">↗</span>';
+              return;
+            }
+            throw new Error(result.error || "WRC booking is temporarily unavailable.");
+          }
+          bookingConfirmation.textContent =
+            `Your booking for ${result.personsReserved} ${result.personsReserved === 1 ? "person" : "people"} is confirmed. ${result.seatsRemaining} ${result.seatsRemaining === 1 ? "place remains" : "places remain"} before the vehicle is full.`;
+          bookingSuccessNote.textContent = "Your seats have been reserved. No payment was collected.";
+          bookingForm.hidden = true;
+          bookingSuccess.hidden = false;
+        }).catch((error) => {
+          console.error("WRC booking failed.", error.message);
+          bookingNote.textContent = error.message;
+          bookingSubmit.disabled = false;
+          bookingSubmit.innerHTML = 'Book <span aria-hidden="true">↗</span>';
+        });
+        return;
+      }
+
+      bookingConfirmation.textContent =
+        `Your enquiry for ${trip} (${persons} guest${persons === 1 ? "" : "s"}) is ready to review.`;
+      bookingSuccessNote.textContent = "This demo did not send or save your details.";
+      bookingForm.hidden = true;
+      bookingSuccess.hidden = false;
+    });
+
+    function closeBooking() {
+      bookingDialog.close();
+    }
+
+    document.querySelector(".dialog-close").addEventListener("click", closeBooking);
+    document.querySelector("#close-success").addEventListener("click", closeBooking);
+    bookingDialog.addEventListener("click", (event) => {
+      if (event.target === bookingDialog) closeBooking();
+    });
+  </script>
+</body>
+</html>

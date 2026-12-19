@@ -1,0 +1,13 @@
+{
+	"folders": [
+		{
+			"path": "../assignments and cats/website/portfolio"
+		},
+		{
+			"path": "."
+		}
+	],
+	"settings": {
+		"liveServer.settings.multiRootWorkspaceName": "portfolio"
+	}
+}

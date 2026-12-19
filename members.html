@@ -1,0 +1,481 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#193b30">
+  <title>Member Register | Hisirdoux Tours </title>
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #f5f3ed;
+      --ink: #1d2925;
+      --muted: #737c75;
+      --green: #245c45;
+      --green-dark: #193b30;
+      --orange: #e8794f;
+      font-family: "Segoe UI", Arial, sans-serif;
+      color: var(--ink);
+    }
+    * { box-sizing: border-box; }
+    body {
+      min-width: 320px;
+      min-height: 100vh;
+      margin: 0;
+      background:
+        linear-gradient(rgb(20 43 34 / 82%), rgb(20 43 34 / 82%)),
+        url("download.webp") center / cover fixed;
+    }
+    a { color: inherit; text-decoration: none; }
+    button, input { font: inherit; }
+    :focus-visible { outline: 3px solid var(--orange); outline-offset: 3px; }
+    .site-header {
+      display: flex;
+      height: 82px;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 7%;
+      border-bottom: 1px solid rgb(255 255 255 / 24%);
+      color: white;
+    }
+    .brand { display: inline-flex; align-items: center; gap: 10px; }
+    .brand-mark {
+      display: grid;
+      width: 38px;
+      height: 38px;
+      place-items: center;
+      border: 1px solid var(--orange);
+      border-radius: 50%;
+      color: #ffc09e;
+      font-family: Georgia, serif;
+      font-size: 23px;
+      font-style: italic;
+    }
+    .brand-name { font-size: 15px; font-weight: 750; }
+    .brand-name span { display: block; margin-top: 2px; color: #ffc09e; font-size: 9px; letter-spacing: 2.2px; text-transform: uppercase; }
+    .back-link { font-size: 12px; }
+    .back-link:hover { color: #ffc09e; }
+    main {
+      display: grid;
+      width: min(1050px, 86%);
+      min-height: calc(100vh - 82px);
+      margin: 0 auto;
+      grid-template-columns: .85fr 1.15fr;
+      align-items: center;
+      gap: 38px;
+      padding: 70px 0;
+      color: white;
+    }
+    .eyebrow { margin: 0; color: #ffc09e; font-size: 10px; font-weight: 750; letter-spacing: 1.8px; text-transform: uppercase; }
+    h1 { margin: 14px 0 12px; font-family: Georgia, "Times New Roman", serif; font-size: clamp(46px, 6vw, 72px); font-weight: 400; letter-spacing: -3px; line-height: 1.04; }
+    h1 em { color: #ffc09e; font-weight: 400; }
+    .intro { max-width: 430px; color: rgb(255 255 255 / 78%); font-size: 13px; line-height: 1.8; }
+    .members-count { display: inline-flex; margin-top: 14px; padding: 12px 16px; border: 1px solid rgb(255 255 255 / 35%); color: #ffc09e; font-size: 12px; }
+    .member-tools { display: grid; gap: 14px; }
+    .member-panel { padding: 22px; background: rgb(255 255 255 / 96%); color: var(--ink); }
+    .member-panel h2 { margin: 0 0 14px; font-family: Georgia, "Times New Roman", serif; font-size: 22px; font-weight: 400; }
+    .member-form { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .member-form label, .member-check label, .admin-login label { display: grid; gap: 6px; color: #59645a; font-size: 9px; font-weight: 700; }
+    .member-form input, .member-check input, .admin-login input, .import-form input { width: 100%; height: 40px; padding: 0 10px; border: 1px solid #d8dacf; background: white; color: var(--ink); font-size: 11px; }
+    .member-form .button { grid-column: 1 / 3; }
+    .member-check { display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 8px; }
+    .admin-login { display: grid; gap: 10px; }
+    .button { display: inline-flex; min-height: 46px; align-items: center; justify-content: center; gap: 19px; padding: 0 18px; border: 0; cursor: pointer; font-size: 11px; font-weight: 700; }
+    .button-primary { background: var(--orange); color: var(--ink); }
+    .button-dark { background: var(--green); color: white; }
+    .button:disabled { cursor: not-allowed; opacity: .6; }
+    .member-check .button { min-height: 40px; }
+    .member-result { min-height: 16px; margin: 10px 0 0; color: var(--muted); font-size: 10px; }
+    .member-result.success { color: var(--green); }
+    .member-result.not-found { color: #a54f38; }
+    .wide-panel { grid-column: 1 / -1; }
+    .local-notice, .service-notice { color: var(--muted); font-size: 11px; line-height: 1.6; }
+    .service-notice { margin-top: 12px; color: #ffc09e; }
+    .wide-panel .button { margin: 0 0 12px; }
+    .member-admin-header { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+    .import-form { display: grid; max-width: 500px; gap: 10px; margin: 18px 0; }
+    .member-table-wrap { overflow-x: auto; }
+    .member-table { width: 100%; border-collapse: collapse; font-size: 11px; text-align: left; }
+    .member-table th, .member-table td { padding: 11px 9px; border-bottom: 1px solid #e4e3db; }
+    .member-table th { color: #59645a; font-size: 9px; letter-spacing: .5px; text-transform: uppercase; }
+    .member-table td { overflow-wrap: anywhere; }
+    .directory-status { color: var(--muted); font-size: 10px; }
+    @media (max-width: 850px) {
+      main { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 600px) {
+      .site-header { height: 70px; padding: 0 6%; }
+      main { width: 88%; padding: 45px 0; }
+      h1 { font-size: 50px; }
+      .member-form { grid-template-columns: 1fr; }
+      .member-form .button { grid-column: 1; }
+      .member-check { grid-template-columns: 1fr; }
+      .member-admin-header { align-items: flex-start; flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="index.html" aria-label="Hisirdoux Adventures home">
+      <span class="brand-mark" aria-hidden="true">B</span>
+      <span class="brand-name">Hisirdoux<span>Adventures</span></span>
+    </a>
+    <a class="back-link" href="index.html">← Back to adventures</a>
+  </header>
+
+  <main>
+    <div>
+      <p class="eyebrow">Hisirdoux member register</p>
+      <h1>Know who's<br><em>part of the crew.</em></h1>
+      <p class="intro">Register a member, or sign in as an admin to check membership and view the shared register.</p>
+      <span class="members-count" id="service-status" role="status">Connecting to shared member service…</span>
+      <p class="service-notice" id="hosting-notice" hidden>This page needs to be deployed on Vercel to register members or access the shared admin dashboard.</p>
+    </div>
+
+    <div class="member-tools">
+      <section class="member-panel">
+        <h2>Register a member</h2>
+        <form class="member-form" id="member-register">
+          <label for="member-name">Full name
+            <input id="member-name" name="name" type="text" autocomplete="name" required>
+          </label>
+          <label for="member-phone">Phone number
+            <input id="member-phone" name="phone" type="tel" autocomplete="tel" required>
+          </label>
+          <label for="member-email">Email address
+            <input id="member-email" name="email" type="email" autocomplete="email">
+          </label>
+          <button class="button button-dark" type="submit">Register member ↗</button>
+        </form>
+        <p class="member-result" id="register-result" role="status"></p>
+      </section>
+
+      <section class="member-panel" id="admin-login-panel">
+        <h2>Admin sign in</h2>
+        <form class="admin-login" id="admin-login">
+          <label for="admin-password">Admin password
+            <input id="admin-password" name="password" type="password" autocomplete="current-password" required>
+          </label>
+          <button class="button button-dark" type="submit">Sign in ↗</button>
+        </form>
+        <p class="member-result" id="admin-login-result" role="status"></p>
+      </section>
+    </div>
+
+    <section class="member-panel wide-panel" aria-labelledby="local-export-title">
+      <h2 id="local-export-title">Existing registrations on this browser</h2>
+      <p class="local-notice">Registrations saved by the previous local version are not copied automatically. Export them here, then sign in on the deployed site and import the file. The export contains personal information.</p>
+      <button class="button button-primary" id="export-local-members" type="button">Export local registrations</button>
+      <p class="directory-status" id="export-status" role="status"></p>
+    </section>
+
+    <section class="member-panel wide-panel" id="admin-panel" aria-labelledby="directory-title" hidden>
+      <div class="member-admin-header">
+        <h2 id="directory-title">Shared member register</h2>
+        <button class="button button-primary" id="admin-logout" type="button">Sign out</button>
+      </div>
+      <p class="local-notice">Only signed-in admins can view this shared list.</p>
+      <section>
+        <h2>Check a member</h2>
+        <form class="member-check" id="member-check">
+          <label for="member-query">Name or phone number
+            <input id="member-query" name="query" type="text" required>
+          </label>
+          <button class="button button-primary" type="submit">Check</button>
+        </form>
+        <p class="member-result" id="check-result" role="status"></p>
+      </section>
+      <form class="import-form" id="member-import">
+        <label for="member-import-file">Import an export from the previous local version
+          <input id="member-import-file" type="file" accept="application/json,.json" required>
+        </label>
+        <button class="button button-dark" type="submit">Import registrations</button>
+        <p class="member-result" id="import-result" role="status"></p>
+      </form>
+      <p class="directory-status" id="directory-status" role="status"></p>
+      <div id="member-list-content">
+        <p class="directory-status" id="empty-member-list" hidden>No members have been registered yet.</p>
+        <div class="member-table-wrap">
+          <table class="member-table">
+            <thead>
+              <tr><th scope="col">Full name</th><th scope="col">Phone</th><th scope="col">Email</th><th scope="col">Registered</th></tr>
+            </thead>
+            <tbody id="member-list"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const memberRegister = document.querySelector("#member-register");
+    const registerResult = document.querySelector("#register-result");
+    const serviceStatus = document.querySelector("#service-status");
+    const hostingNotice = document.querySelector("#hosting-notice");
+    const adminLoginPanel = document.querySelector("#admin-login-panel");
+    const adminLogin = document.querySelector("#admin-login");
+    const adminLoginResult = document.querySelector("#admin-login-result");
+    const adminPanel = document.querySelector("#admin-panel");
+    const adminLogout = document.querySelector("#admin-logout");
+    const memberCheck = document.querySelector("#member-check");
+    const checkResult = document.querySelector("#check-result");
+    const memberList = document.querySelector("#member-list");
+    const emptyMemberList = document.querySelector("#empty-member-list");
+    const directoryStatus = document.querySelector("#directory-status");
+    const importForm = document.querySelector("#member-import");
+    const importResult = document.querySelector("#import-result");
+    const exportLocalButton = document.querySelector("#export-local-members");
+    const exportStatus = document.querySelector("#export-status");
+    let members = [];
+
+    async function readJsonResponse(response) {
+      let payload = {};
+      try {
+        payload = await response.json();
+      } catch {
+        throw new Error("The server returned an invalid response.");
+      }
+      if (!response.ok) {
+        throw new Error(payload.error || "The request could not be completed.");
+      }
+      return payload;
+    }
+
+    function renderMembers() {
+      memberList.replaceChildren();
+      members.forEach((member) => {
+        const row = document.createElement("tr");
+        const registeredDate = member.created_at
+          ? new Date(member.created_at).toLocaleDateString()
+          : "—";
+        [member.name, member.phone, member.email || "—", registeredDate].forEach((value) => {
+          const cell = document.createElement("td");
+          cell.textContent = value;
+          row.append(cell);
+        });
+        memberList.append(row);
+      });
+      emptyMemberList.hidden = members.length > 0;
+      directoryStatus.textContent = `${members.length} registered ${members.length === 1 ? "member" : "members"}.`;
+    }
+
+    async function loadMembers() {
+      const response = await fetch("/api/members", { cache: "no-store" });
+      const payload = await readJsonResponse(response);
+      members = payload.members;
+      renderMembers();
+    }
+
+    async function refreshAdminState() {
+      const response = await fetch("/api/admin/session", { cache: "no-store" });
+      const payload = await readJsonResponse(response);
+      if (payload.authenticated) {
+        try {
+          await loadMembers();
+        } catch (error) {
+          adminLoginPanel.hidden = false;
+          adminPanel.hidden = true;
+          throw error;
+        }
+      }
+      adminLoginPanel.hidden = payload.authenticated;
+      adminPanel.hidden = !payload.authenticated;
+    }
+
+    memberRegister.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      const formData = new FormData(memberRegister);
+      const member = {
+        name: String(formData.get("name")).trim(),
+        phone: String(formData.get("phone")).trim(),
+        email: String(formData.get("email")).trim()
+      };
+      try {
+        const response = await fetch("/api/members", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(member)
+        });
+        await readJsonResponse(response);
+        memberRegister.reset();
+        registerResult.className = "member-result success";
+        registerResult.textContent = `${member.name} was added to the member register.`;
+      } catch (error) {
+        console.error("Member could not be registered.", error.message);
+        registerResult.className = "member-result not-found";
+        registerResult.textContent = error.message;
+      }
+    });
+
+    adminLogin.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      const password = new FormData(adminLogin).get("password");
+      adminLoginResult.className = "member-result";
+      adminLoginResult.textContent = "Signing in…";
+      try {
+        const response = await fetch("/api/admin/login", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ password })
+        });
+        await readJsonResponse(response);
+        await loadMembers();
+        adminLogin.reset();
+        adminLoginResult.textContent = "";
+        adminPanel.hidden = false;
+        adminLoginPanel.hidden = true;
+      } catch (error) {
+        console.error("Admin sign-in failed.", error.message);
+        adminLoginResult.className = "member-result not-found";
+        adminLoginResult.textContent = error.message;
+      }
+    });
+
+    adminLogout.addEventListener("click", async () => {
+      try {
+        const response = await fetch("/api/admin/logout", { method: "POST" });
+        await readJsonResponse(response);
+        members = [];
+        memberList.replaceChildren();
+        adminPanel.hidden = true;
+        adminLoginPanel.hidden = false;
+        adminLoginResult.textContent = "You have signed out.";
+      } catch (error) {
+        console.error("Admin sign-out failed.", error.message);
+        directoryStatus.textContent = error.message;
+      }
+    });
+
+    memberCheck.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      const query = document.querySelector("#member-query").value.trim().toLowerCase();
+      if (!query) {
+        checkResult.className = "member-result not-found";
+        checkResult.textContent = "Enter a name or phone number to check.";
+        return;
+      }
+      const phoneQuery = query.replace(/\D/g, "");
+      const member = members.find((item) => {
+        const nameMatch = item.name.toLowerCase().includes(query);
+        const phoneMatch = phoneQuery && item.phone.replace(/\D/g, "").includes(phoneQuery);
+        return nameMatch || phoneMatch;
+      });
+      if (member) {
+        checkResult.className = "member-result success";
+        checkResult.textContent = `${member.name} · ${member.phone} · Registered`;
+      } else {
+        checkResult.className = "member-result not-found";
+        checkResult.textContent = "No member found for that name or phone number.";
+      }
+    });
+
+    importForm.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      const file = document.querySelector("#member-import-file").files[0];
+      if (!file) return;
+      importResult.className = "member-result";
+      importResult.textContent = "Importing registrations…";
+      try {
+        const exportData = JSON.parse(await file.text());
+        const importMembers = Array.isArray(exportData) ? exportData : exportData.members;
+        if (!Array.isArray(importMembers)) {
+          throw new Error("The selected file is not a member export.");
+        }
+        const response = await fetch("/api/members/import", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ members: importMembers })
+        });
+        const result = await readJsonResponse(response);
+        importResult.className = "member-result success";
+        importResult.textContent = `Imported ${result.imported}; skipped ${result.skipped} duplicate registrations.`;
+        importForm.reset();
+        await loadMembers();
+      } catch (error) {
+        console.error("Member import failed.", error.message);
+        importResult.className = "member-result not-found";
+        importResult.textContent = error.message;
+      }
+    });
+
+    function openLocalDatabase() {
+      return new Promise((resolve, reject) => {
+        const request = indexedDB.open("blades-adventures", 1);
+        request.onupgradeneeded = () => {
+          const database = request.result;
+          if (!database.objectStoreNames.contains("members")) {
+            const store = database.createObjectStore("members", { keyPath: "id", autoIncrement: true });
+            store.createIndex("phone", "phone", { unique: true });
+            store.createIndex("name", "name", { unique: false });
+          }
+        };
+        request.onsuccess = () => resolve(request.result);
+        request.onerror = () => reject(request.error);
+      });
+    }
+
+    async function migrateLegacyStorage(database) {
+      const storedMembers = localStorage.getItem("blades-members");
+      if (!storedMembers) return;
+      const oldMembers = JSON.parse(storedMembers);
+      if (!Array.isArray(oldMembers) || oldMembers.length === 0) return;
+      await new Promise((resolve, reject) => {
+        const transaction = database.transaction("members", "readwrite");
+        oldMembers.forEach((member) => transaction.objectStore("members").add(member));
+        transaction.oncomplete = resolve;
+        transaction.onerror = () => reject(transaction.error);
+        transaction.onabort = () => reject(transaction.error || new Error("Local member migration was aborted."));
+      });
+      localStorage.removeItem("blades-members");
+    }
+
+    function readLocalMembers(database) {
+      return new Promise((resolve, reject) => {
+        const request = database.transaction("members", "readonly").objectStore("members").getAll();
+        request.onsuccess = () => resolve(request.result);
+        request.onerror = () => reject(request.error);
+      });
+    }
+
+    exportLocalButton.addEventListener("click", async () => {
+      exportStatus.textContent = "Preparing local registrations…";
+      try {
+        const database = await openLocalDatabase();
+        await migrateLegacyStorage(database);
+        const localMembers = await readLocalMembers(database);
+        if (localMembers.length === 0) {
+          exportStatus.textContent = "No registrations were found in this browser.";
+          return;
+        }
+        const data = localMembers.map(({ name, phone, email }) => ({ name, phone, email: email || "" }));
+        const url = URL.createObjectURL(new Blob([JSON.stringify(data, null, 2)], { type: "application/json" }));
+        const link = document.createElement("a");
+        link.href = url;
+        link.download = "hisirdoux-member-export.json";
+        link.click();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+        exportStatus.textContent = `Exported ${data.length} local registrations. Keep the file private until imported.`;
+      } catch (error) {
+        console.error("Local member export failed.", error.message);
+        exportStatus.textContent = "Local registrations could not be exported.";
+      }
+    });
+
+    if (location.protocol === "file:") {
+      serviceStatus.textContent = "Shared member service is not available from a local file.";
+      hostingNotice.hidden = false;
+      adminLoginPanel.hidden = true;
+      memberRegister.querySelector("button[type=submit]").disabled = true;
+    } else {
+      refreshAdminState().then(() => {
+        serviceStatus.textContent = "Shared member registration is ready.";
+      }).catch((error) => {
+        console.error("Shared member service could not be reached.", error.message);
+        serviceStatus.textContent = "Shared member service unavailable.";
+        adminLoginResult.className = "member-result not-found";
+        adminLoginResult.textContent = error.message;
+      });
+    }
+  </script>
+</body>
+</html>
